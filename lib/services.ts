@@ -17,7 +17,6 @@ export type Service = {
     includes: [string, string][];
     stack: string[];
     projects: string[];
-    extraWork?: { name: string; kind: string; href: string; label: string };
     faq: [string, string][];
 };
 
@@ -127,8 +126,7 @@ const en: Service[] = [
             ['Domain and email', 'Your own domain connected, with order emails that match your brand.']
         ],
         stack: ['Shopify', 'Liquid', 'JavaScript', 'CSS'],
-        projects: [],
-        extraWork: { name: 'GUVAE', kind: 'Shopify store', href: 'https://guvae.com', label: 'guvae.com' },
+        projects: ['Guvae'],
         faq: [
             [
                 'Do I need Shopify, or a custom site?',
@@ -276,8 +274,7 @@ const fr: Service[] = [
             ['Domaine et e-mails', 'Votre propre domaine connecté, avec des e-mails de commande à votre image.']
         ],
         stack: ['Shopify', 'Liquid', 'JavaScript', 'CSS'],
-        projects: [],
-        extraWork: { name: 'GUVAE', kind: 'Boutique Shopify', href: 'https://guvae.com', label: 'guvae.com' },
+        projects: ['Guvae'],
         faq: [
             [
                 'Ai-je besoin de Shopify ou d’un site sur mesure ?',

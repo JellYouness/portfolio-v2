@@ -134,7 +134,7 @@ export const ServicePage = async ({ lang, params }: Props & { lang: Lang }) => {
                     </ol>
                 </section>
 
-                {(work.length > 0 || s.extraWork) && (
+                {work.length > 0 && (
                     <section className="mt-28">
                         <h2 className={label}>{t("work I've shipped")}</h2>
                         <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -173,19 +173,6 @@ export const ServicePage = async ({ lang, params }: Props & { lang: Lang }) => {
                                     </li>
                                 );
                             })}
-                            {s.extraWork && (
-                                <li>
-                                    <a href={s.extraWork.href} target="_blank" rel="noreferrer" className="group flex flex-col gap-1 border-t-2 border-[var(--accent)] pt-4">
-                                        <span className="flex items-center gap-1 text-xl font-bold group-hover:text-[var(--accent-ink)]">
-                                            {s.extraWork.name}
-                                            <ArrowUpRight className="h-4 w-4" aria-hidden />
-                                        </span>
-                                        <span className="text-gray-600 dark:text-gray-400">
-                                            {s.extraWork.kind} · {s.extraWork.label}
-                                        </span>
-                                    </a>
-                                </li>
-                            )}
                         </ul>
                     </section>
                 )}
