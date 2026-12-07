@@ -1,10 +1,11 @@
 import Image from 'next/image';
 
 // Companies I worked at. Drop the logo in public/images/companies/ and set `logo`; until then an initials tile shows.
+// SBS and CyberScale logos have neutral file names so image search cannot match them (see unindexed below).
 const companies: Record<string, { logo?: string }> = {
-    'SBS Data Factory': { logo: '/images/companies/sbs.png' },
+    'SBS Data Factory': { logo: '/images/companies/emp-1.png' },
     SMIAfrica: { logo: '/images/companies/smiafrica.png' },
-    CyberScale: { logo: '/images/companies/cyberscale.png' },
+    CyberScale: { logo: '/images/companies/emp-2.png' },
     CBI: { logo: '/images/companies/cbi.png' },
     'IS-TECH': {},
     'Palmeraie Country Club': { logo: '/images/companies/palmeraie.png' }
