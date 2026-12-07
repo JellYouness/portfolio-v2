@@ -21,7 +21,7 @@ const Note = ({ children, delay, className }: { children: React.ReactNode; delay
 
 const Hero = () => {
     return (
-        <section id="Home" className="relative flex min-h-screen w-full items-center justify-center overflow-hidden px-6">
+        <section id="Home" className="relative flex min-h-screen w-full items-center justify-center overflow-hidden px-6 pt-24">
             <div className="flex flex-col items-center gap-14 text-center">
                 <h1 className="text-[2.75rem] font-semibold leading-[1.05] tracking-[-0.015em] [text-wrap:balance] sm:text-7xl lg:text-8xl">
                     Turn your{' '}
