@@ -39,7 +39,7 @@ const Hero = () => {
                         </svg>
 
                         <Note delay={0.8} className="-left-24 -top-16 items-end sm:-left-36 sm:-top-24">
-                            <span className="-rotate-6">crazy ones</span>
+                            <span className="-rotate-6">even crazy ones</span>
                             <svg viewBox="0 0 80 60" className="mr-2 h-10 w-12 text-primary-main sm:h-14 sm:w-16">
                                 <Stroke d="M 6 8 C 32 4, 56 20, 70 50" delay={1} width={2.5} />
                                 <Stroke d="M 57 45 L 70 50 L 73 36" delay={1.3} width={2.5} />

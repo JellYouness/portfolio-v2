@@ -1,6 +1,9 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import SlideUp from '@/utils/SlideUp';
+import { Company } from './Company';
+import { Stroke } from './Doodle';
+import { hand } from './hand';
 import Process from './Process';
 import Services from './Services';
 
@@ -26,22 +29,74 @@ const About = () => {
             </div>
 
             <SlideUp>
-                <div className="mt-28 flex flex-col items-center gap-6 md:gap-4 mx-auto">
-                    <Image
-                        src="/jellyouness.png"
-                        width={208}
-                        height={208}
-                        className="w-52 h-52 rounded-full bg-primary-main border-4 border-gray-900 dark:border-white"
-                        alt="Youness Jellouli"
-                    />
-                    <p className="text-xl font-bold text-primary-main border-b-2 border-primary-main">Who&apos;s this guy?</p>
-                    <p className="text-base md:text-lg w-full md:w-8/12 text-center">
-                        I&apos;m Youness Jellouli, a full-stack developer and Tech Lead in Casablanca. I design, build and launch the whole
-                        product: interface, backend, database and hosting. Freelancing for clients in Morocco and abroad since 2022.
-                    </p>
-                    <Link href="#Contact" className="border-b-2 border-dashed border-primary-main hover:text-primary-main">
-                        Let&apos;s make something special.
-                    </Link>
+                <div className="mt-32 grid items-center gap-14 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-16">
+                    {/* photo with a hand-written note, in the hero's doodle voice */}
+                    <div className="relative mx-auto w-60 sm:w-72">
+                        <Image
+                            src="/jellyouness.png"
+                            width={288}
+                            height={288}
+                            className="aspect-square w-full rounded-full border-4 border-gray-900 bg-primary-main object-cover dark:border-white"
+                            alt="Youness Jellouli"
+                        />
+                        <span
+                            aria-hidden
+                            className={`${hand.className} pointer-events-none absolute -right-6 -top-10 flex select-none flex-col items-start text-3xl text-gray-600 dark:text-gray-300 sm:-right-14`}
+                        >
+                            <span className="rotate-[5deg]">that&apos;s me</span>
+                            <svg viewBox="0 0 80 60" className="ml-1 h-12 w-14 text-primary-main">
+                                <Stroke d="M 70 6 C 50 6, 30 22, 14 48" delay={0.3} width={2.5} />
+                                <Stroke d="M 27 45 L 14 48 L 12 34" delay={0.6} width={2.5} />
+                            </svg>
+                        </span>
+                    </div>
+
+                    <div className="text-center md:text-left">
+                        <h2 className="text-4xl font-semibold [text-wrap:balance] sm:text-5xl">
+                            Hi, I&apos;m <span className="border-b-4 border-primary-main">Youness</span>.
+                        </h2>
+                        <div className="mx-auto mt-6 max-w-[62ch] space-y-4 text-lg leading-relaxed text-gray-600 dark:text-gray-300 md:mx-0">
+                            <p>
+                                A full-stack developer and Tech Lead in Casablanca. I take a product from the first spec to production:
+                                architecture, backend, interface, deployment, and the talks with the client along the way.
+                            </p>
+                            <p>
+                                Since 2022 I&apos;ve freelanced for clubs, hotels, small businesses and founders in Morocco and France. You
+                                talk to the person who writes the code, so nothing gets lost in a handoff.
+                            </p>
+                        </div>
+
+                        <dl className="mx-auto mt-8 grid max-w-md grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-left md:mx-0">
+                            {[
+                                ['Day job', <Company key="c" name="SBS Data Factory" />],
+                                ['Freelance', 'since 2022'],
+                                ['Based in', 'Casablanca, Morocco'],
+                                ['Stack', 'TypeScript, Next.js, NestJS, Laravel, PostgreSQL']
+                            ].map(([k, val]) => (
+                                <div key={k as string} className="contents">
+                                    <dt className="text-sm font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 pt-0.5">{k}</dt>
+                                    <dd className="font-medium">{val}</dd>
+                                </div>
+                            ))}
+                        </dl>
+
+                        <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-4 md:justify-start">
+                            <Link href="#Contact" className="btn">
+                                Tell me your idea
+                            </Link>
+                            <Link href="/resume" className="font-medium underline decoration-primary-main decoration-2 underline-offset-4 hover:text-primary-main">
+                                Read my CV
+                            </Link>
+                            <a
+                                href="https://www.linkedin.com/in/youness-jellouli/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="font-medium underline decoration-primary-main decoration-2 underline-offset-4 hover:text-primary-main"
+                            >
+                                LinkedIn
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </SlideUp>
         </section>

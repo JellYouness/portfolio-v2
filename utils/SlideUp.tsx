@@ -1,11 +1,8 @@
 'use client';
-import React, { useEffect, useRef } from 'react';
-import { motion, useAnimation, useInView } from 'framer-motion';
+import React from 'react';
+import { motion } from 'framer-motion';
 
 const SlideUp = ({ children, index, reverse }: any) => {
-    const ref = useRef(null);
-    const isInView = useInView(ref);
-    const controls = useAnimation();
     const variants = {
         visible: {
             opacity: 1,
@@ -24,13 +21,14 @@ const SlideUp = ({ children, index, reverse }: any) => {
         hidden: { opacity: 0, y: -75 }
     };
 
-    useEffect(() => {
-        if (isInView) {
-            controls.start('visible');
-        }
-    }, [controls, isInView]);
     return (
-        <motion.div key={index} ref={ref} animate={controls} initial="hidden" variants={reverse ? reverseVariants : variants}>
+        <motion.div
+            key={index}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={reverse ? reverseVariants : variants}
+        >
             {children}
         </motion.div>
     );
