@@ -34,7 +34,7 @@ export const projectMetadata = async (lang: Lang, { params }: Props): Promise<Me
     if (!p) return {};
     const en = `/projects/${slug(p.name)}`;
     const path = localPath(lang, en);
-    const title = lang === 'fr' ? `${p.name} : ${p.kind} développé avec ${p.stack.slice(0, 2).join(' et ')}` : `${p.name}: ${p.kind} built with ${p.stack.slice(0, 2).join(' and ')}`;
+    const title = lang === 'fr' ? `${p.name} : ${p.kind} en ${p.stack.slice(0, 2).join(' et ')}` : `${p.name}: ${p.kind} built with ${p.stack.slice(0, 2).join(' and ')}`;
     return {
         title,
         description: describe(p),
