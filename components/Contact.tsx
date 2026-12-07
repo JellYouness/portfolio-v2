@@ -56,7 +56,7 @@ const formSchema = z.object({
     .trim()
     .regex(/^$|^\+?[\d\s().-]{6,20}$/, "That number doesn't look right."),
   projectType: z.enum(projectTypes, {
-    errorMap: () => ({ message: "Pick the closest one." }),
+    error: "Pick the closest one.",
   }),
   budget: z.enum(budgets),
   message: z

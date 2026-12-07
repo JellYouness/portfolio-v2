@@ -1,6 +1,6 @@
 'use client';
-import { useEffect, useRef } from 'react';
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState, useEffect, useRef } from 'react';
+import { useFormStatus } from 'react-dom';
 import type { Result } from './actions';
 
 export const Submit = ({ children }: { children: React.ReactNode }) => {
@@ -30,7 +30,7 @@ export const ActionForm = ({
     className?: string;
     reset?: boolean; // clear the form after a successful save (add forms)
 }) => {
-    const [state, formAction] = useFormState(action, null);
+    const [state, formAction] = useActionState(action, null);
     const ref = useRef<HTMLFormElement>(null);
     useEffect(() => {
         if (reset && state?.ok) ref.current?.reset();

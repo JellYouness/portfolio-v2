@@ -32,7 +32,7 @@ export const PlayCtx = createContext(0);
 
 // Variant label for a block: "hide" until first seen, "show" on the first visit, "rest" while away,
 // "again" on every later visit.
-export const usePlays = (ref: React.RefObject<Element>, amount: number) => {
+export const usePlays = (ref: React.RefObject<Element | null>, amount: number) => {
   const inView = useInView(ref, { amount });
   const reduce = useReducedMotion();
   const [s, set] = useState({ label: "hide", plays: 0 });

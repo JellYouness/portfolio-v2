@@ -12,7 +12,7 @@ export type Result = { ok: boolean; msg: string } | null;
 // Middleware guards the pages; actions are POST endpoints too, so each one checks again.
 const requireAdmin = async () => {
     const token = await adminToken();
-    if (!token || cookies().get(COOKIE)?.value !== token) throw new Error('Not signed in');
+    if (!token || (await cookies()).get(COOKIE)?.value !== token) throw new Error('Not signed in');
 };
 
 const refresh = () => {
@@ -34,12 +34,12 @@ export async function login(_: Result, f: FormData): Promise<Result> {
     const given = str(f, 'password');
     const h = (s: string) => createHash('sha256').update(s).digest();
     if (!pw || !timingSafeEqual(h(given), h(pw))) return { ok: false, msg: 'Wrong password.' };
-    cookies().set(COOKIE, (await adminToken())!, { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'lax', path: '/', maxAge: 60 * 60 * 24 * 30 });
+    (await cookies()).set(COOKIE, (await adminToken())!, { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'lax', path: '/', maxAge: 60 * 60 * 24 * 30 });
     redirect('/admin');
 }
 
 export async function logout() {
-    cookies().delete(COOKIE);
+    (await cookies()).delete(COOKIE);
     redirect('/admin/login');
 }
 

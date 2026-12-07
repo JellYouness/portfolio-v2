@@ -292,7 +292,8 @@ const ResumeTab = async () => {
     );
 };
 
-const page = async ({ searchParams }: { searchParams: { tab?: string } }) => {
+const page = async (props: { searchParams: Promise<{ tab?: string }> }) => {
+    const searchParams = await props.searchParams;
     const tab = tabs.some(([k]) => k === searchParams.tab) ? searchParams.tab! : 'projects';
     const [projects, skills] = await Promise.all([tab === 'projects' ? getProjects(true) : [], tab === 'skills' ? getSkills(true) : []]);
     return (
