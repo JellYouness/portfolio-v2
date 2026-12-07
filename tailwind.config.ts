@@ -1,7 +1,8 @@
 import type { Config } from 'tailwindcss';
 
 const config = {
-    darkMode: ['class'],
+    // dark: also flips inside .invert-theme, so a block can render in the opposite theme of the page
+    darkMode: ['variant', ['&:is(.dark *):not(:where(.invert-theme *))', '&:is(.invert-theme *):not(:where(.dark *))']],
     content: ['./pages/**/*.{ts,tsx}', './components/**/*.{ts,tsx}', './app/**/*.{ts,tsx}', './src/**/*.{ts,tsx}'],
     prefix: '',
     theme: {

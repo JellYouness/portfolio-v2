@@ -14,6 +14,7 @@ const ThemeButton = ({ index }: any | null) => {
             animate={{ y: 0, opacity: 1 }}
             transition={index && { duration: 0.3 * index }}
             onClick={() => (theme == 'dark' ? setTheme('light') : setTheme('dark'))}
+            aria-label="Toggle dark mode"
             className="hover:text-primary-main transition-all rounded flex items-center justify-center h-7 w-7"
         >
             {currentTheme === 'dark' ? <DarkMode /> : <LightMode />}

@@ -2,9 +2,24 @@
 @tailwind components;
 @tailwind utilities;
 
+/* site-wide 96% scale, same look as browser zoom at 96% */
+html {
+  --site-zoom: 0.96;
+  zoom: var(--site-zoom);
+}
+
+/* zoom also shrinks vh, so full-height blocks would stop short of the viewport bottom */
+.min-h-screen {
+  min-height: calc(100vh / var(--site-zoom));
+}
+.h-screen {
+  height: calc(100vh / var(--site-zoom));
+}
+
 @layer base {
   :root {
-    --background: 0 0% 100%;
+    /* green-tinted off-white (#f0f5f1); cards stay pure white on top of it */
+    --background: 130 26% 90%;
     --foreground: 222.2 84% 4.9%;
 
     --card: 0 0% 100%;
@@ -77,15 +92,15 @@
   }
 
   body {
-    @apply bg-white dark:bg-gray-900 text-gray-900 dark:text-white relative bg-background text-foreground;
+    @apply bg-background dark:bg-gray-900 text-gray-900 dark:text-white relative text-foreground;
   }
 
   .btn {
-    @apply bg-primary-main text-white border-2 px-4 py-2 rounded-full hover:text-primary-main hover:bg-white dark:hover:bg-gray-900 border-primary-main dark:hover:border-primary-main dark:hover:border-2 transition duration-300;
+    @apply bg-primary-main text-white border-2 px-4 py-2 rounded-full hover:text-primary-main hover:bg-background dark:hover:bg-gray-900 border-primary-main dark:hover:border-primary-main dark:hover:border-2 transition duration-300;
   }
 
   .btn-bordered {
-    @apply bg-white dark:bg-gray-900 border-primary-main border-2 text-primary-main px-4 py-2 rounded-full dark:text-white hover:bg-primary-main hover:text-white dark:hover:bg-primary-main transition duration-300;
+    @apply bg-background dark:bg-gray-900 border-primary-main border-2 text-primary-main px-4 py-2 rounded-full dark:text-white hover:bg-primary-main hover:text-white dark:hover:bg-primary-main transition duration-300;
   }
 
   .text-gradient {
@@ -116,4 +131,9 @@
       display: block;
     }
   }
+}
+
+/* Company names kept out of search results: drawn by CSS so they are not page text (see components/Company.tsx). */
+.org-name::after {
+    content: attr(data-org);
 }
