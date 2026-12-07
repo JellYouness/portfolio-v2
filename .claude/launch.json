@@ -1,0 +1,54 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "portfolio",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": [
+        "/c",
+        "set NEXT_FORCE_WASM=1&& npx next dev -p 3456"
+      ],
+      "port": 3456
+    },
+    {
+      "name": "portfolio-alt",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": [
+        "/c",
+        "set NEXT_FORCE_WASM=1&& npx next dev -p 3470"
+      ],
+      "port": 3470,
+      "autoPort": false
+    },
+    {
+      "name": "portfolio-hero",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": [
+        "/c",
+        "set NEXT_FORCE_WASM=1&& set NEXT_DIST_DIR=.next-hero&& npx next dev -p 3499"
+      ],
+      "port": 3499,
+      "autoPort": false
+    },
+    {
+      "name": "portfolio-nav",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": [
+        "/c",
+        "set NEXT_FORCE_WASM=1&& set NEXT_DIST_DIR=.next-nav&& npx next dev -p 3492"
+      ],
+      "port": 3492,
+      "autoPort": false
+    },
+    {
+      "name": "portfolio-company",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": [
+        "/c",
+        "set NEXT_FORCE_WASM=1&& set NEXT_DIST_DIR=.next-company&& npx next dev -p 3511"
+      ],
+      "port": 3511,
+      "autoPort": false
+    }
+  ]
+}
