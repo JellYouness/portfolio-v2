@@ -16,9 +16,9 @@ const requireAdmin = async () => {
 };
 
 const refresh = () => {
-    revalidatePath('/');
-    revalidatePath('/resume');
-    revalidatePath('/admin');
+    // The layouts hold every page of each language, English and French.
+    revalidatePath('/', 'layout');
+    revalidatePath('/fr', 'layout');
 };
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? '').trim();
@@ -93,16 +93,21 @@ export async function saveProject(_: Result, f: FormData): Promise<Result> {
             href,
             label: str(f, 'label'),
             note: str(f, 'note'),
-            credit: str(f, 'credit') || null
+            credit: str(f, 'credit') || null,
+            kind_fr: str(f, 'kind_fr'),
+            need_fr: str(f, 'need_fr'),
+            built_fr: str(f, 'built_fr'),
+            note_fr: str(f, 'note_fr')
         };
         if (id) {
             await sql`update projects set section = ${v.section}, visible = ${v.visible}, name = ${v.name}, kind = ${v.kind}, year = ${v.year}, image = ${v.image},
                 need = ${v.need}, built = ${v.built}, stack = ${v.stack}, href = ${v.href}, label = ${v.label}, note = ${v.note}, credit = ${v.credit},
-                accent = ${accents[0]}, accent_ink = ${accents[1]}, accent_ink_dark = ${accents[2]} where id = ${id}`;
+                accent = ${accents[0]}, accent_ink = ${accents[1]}, accent_ink_dark = ${accents[2]},
+                kind_fr = ${v.kind_fr}, need_fr = ${v.need_fr}, built_fr = ${v.built_fr}, note_fr = ${v.note_fr} where id = ${id}`;
         } else {
-            await sql`insert into projects (section, position, visible, name, kind, year, image, need, built, stack, href, label, note, credit, accent, accent_ink, accent_ink_dark)
+            await sql`insert into projects (section, position, visible, name, kind, year, image, need, built, stack, href, label, note, credit, accent, accent_ink, accent_ink_dark, kind_fr, need_fr, built_fr, note_fr)
                 values (${v.section}, (select coalesce(max(position), -1) + 1 from projects where section = ${v.section}), ${v.visible}, ${v.name}, ${v.kind}, ${v.year}, ${v.image},
-                ${v.need}, ${v.built}, ${v.stack}, ${v.href}, ${v.label}, ${v.note}, ${v.credit}, ${accents[0]}, ${accents[1]}, ${accents[2]})`;
+                ${v.need}, ${v.built}, ${v.stack}, ${v.href}, ${v.label}, ${v.note}, ${v.credit}, ${accents[0]}, ${accents[1]}, ${accents[2]}, ${v.kind_fr}, ${v.need_fr}, ${v.built_fr}, ${v.note_fr})`;
         }
         refresh();
         return { ok: true, msg: id ? 'Saved.' : 'Project added.' };
@@ -203,7 +208,8 @@ export async function saveResume(_: Result, f: FormData): Promise<Result> {
         const i = parsed.error.issues[0];
         return { ok: false, msg: `${i.path.join('.')}: ${i.message}` };
     }
-    await sql`insert into content (key, data) values ('resume', ${JSON.stringify(parsed.data)}::jsonb) on conflict (key) do update set data = excluded.data`;
+    const key = str(f, 'lang') === 'fr' ? 'resume_fr' : 'resume';
+    await sql`insert into content (key, data) values (${key}, ${JSON.stringify(parsed.data)}::jsonb) on conflict (key) do update set data = excluded.data`;
     refresh();
-    return { ok: true, msg: 'Resume saved.' };
+    return { ok: true, msg: key === 'resume_fr' ? 'French resume saved.' : 'Resume saved.' };
 }

@@ -1,4 +1,7 @@
 "use client";
+import Link from "next/link";
+import { Tx, useT } from "./LangProvider";
+import { serviceIn } from "@/lib/services";
 import {
   animate,
   motion,
@@ -130,6 +133,7 @@ const Typewriter = ({
 }) => {
   const ref = useRef<HTMLSpanElement>(null);
   const [n, setN] = useState(0);
+  text = useT().t(text);
   useEffect(() => {
     const card = ref.current?.closest(".group");
     if (!card) return;
@@ -352,10 +356,10 @@ const WebsiteMock = () => (
         className={`${win} rotate-3 p-3 transition-transform duration-500 ease-out motion-safe:group-hover:rotate-0`}
       >
         <p className="text-[10px] font-semibold text-gray-700 dark:text-gray-200">
-          Edit homepage
+          <Tx>{"Edit homepage"}</Tx>
         </p>
         <span className="mt-2 block text-[9px] text-gray-500 dark:text-gray-400">
-          Hero title
+          <Tx>{"Hero title"}</Tx>
         </span>
         <span className="mt-1 flex h-4 items-center rounded-md border border-gray-200 px-1 transition-colors duration-300 group-hover:border-[var(--accent)] dark:border-gray-700">
           <Typewriter text="Summer offer -20%" />
@@ -363,7 +367,7 @@ const WebsiteMock = () => (
         </span>
         <div className="mt-2 flex items-center justify-between">
           <span className="text-[9px] text-gray-500 dark:text-gray-400">
-            Show offer
+            <Tx>{"Show offer"}</Tx>
           </span>
           <span className="relative h-3.5 w-6 rounded-full bg-gray-300 transition-colors duration-300 group-hover:bg-[var(--accent)] dark:bg-gray-600">
             <span className="absolute left-0.5 top-0.5 h-2.5 w-2.5 rounded-full bg-white transition-transform duration-300 group-hover:translate-x-2.5" />
@@ -372,7 +376,7 @@ const WebsiteMock = () => (
         <span className="mt-3 flex h-4 w-12 items-center justify-center rounded-full bg-[var(--accent)] text-[8px] font-semibold text-white">
           {/* appears once the title has finished typing */}
           <span className="opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-hover:[transition-delay:1500ms] group-hover:duration-300">
-            Save
+            <Tx>{"Save"}</Tx>
           </span>
         </span>
       </div>
@@ -381,7 +385,7 @@ const WebsiteMock = () => (
       delay={1.7}
       className="bottom-2 right-5 hidden -rotate-3 sm:block"
     >
-      you edit it yourself
+      <Tx>{"you edit it yourself"}</Tx>
     </HandNote>
   </>
 );
@@ -447,7 +451,7 @@ const AppMock = () => (
             )}
           >
             <p className="text-[9px] text-gray-500 dark:text-gray-400">
-              Revenue this month
+              <Tx>{"Revenue this month"}</Tx>
             </p>
             <p className="text-lg font-bold leading-tight tabular-nums text-gray-900 dark:text-white">
               <CountUp to={48250} delay={0.5} />{" "}
@@ -497,7 +501,7 @@ const AppMock = () => (
               className="rounded-lg bg-gray-100 px-2 py-1.5 dark:bg-gray-800"
             >
               <p className="text-[9px] text-gray-500 dark:text-gray-400">
-                {label}
+                <Tx>{String(label)}</Tx>
               </p>
               <p className="text-xs font-bold tabular-nums text-gray-900 dark:text-white">
                 <CountUp to={n as number} delay={1 + i * 0.1} />
@@ -521,7 +525,7 @@ const AppMock = () => (
       </span>
       <span className="leading-tight">
         <span className="block text-[9px] font-semibold text-gray-800 dark:text-gray-100">
-          New payment
+          <Tx>{"New payment"}</Tx>
         </span>
         <span className="block text-[9px] font-semibold text-[var(--accent-ink)]">
           +490 MAD
@@ -582,7 +586,7 @@ const ShopMock = () => (
             )}
             className="mt-2 block rounded-full bg-[var(--accent)] py-1 text-center text-[10px] font-semibold text-white"
           >
-            Add to cart
+            <Tx>{"Add to cart"}</Tx>
           </motion.span>
         </motion.div>
         {/* cart sits just off the product card's top-right corner */}
@@ -617,7 +621,7 @@ const ShopMock = () => (
           delay={1.7}
           className="bottom-3 right-full mr-2 hidden -rotate-6 whitespace-nowrap sm:block"
         >
-          ready to sell
+          <Tx>{"ready to sell"}</Tx>
         </HandNote>
       </div>
     </div>
@@ -653,7 +657,7 @@ const CareMock = () => (
             )}
             className="absolute inset-y-0 left-0 flex items-center gap-1.5 rounded-full bg-red-100 px-2.5 text-[10px] font-semibold text-red-600 dark:bg-red-500/15 dark:text-red-400"
           >
-            <Bug className="h-3 w-3" strokeWidth={2.25} /> Checkout error
+            <Bug className="h-3 w-3" strokeWidth={2.25} /> <Tx>Checkout error</Tx>
           </motion.span>
           <motion.span
             variants={v(
@@ -664,7 +668,7 @@ const CareMock = () => (
             )}
             className="absolute inset-y-0 left-0 flex items-center gap-1.5 rounded-full bg-green-100 px-2.5 text-[10px] font-semibold text-green-700 dark:bg-green-500/15 dark:text-green-400"
           >
-            <Check className="h-3 w-3" strokeWidth={2.5} /> Fixed
+            <Check className="h-3 w-3" strokeWidth={2.5} /> <Tx>Fixed</Tx>
           </motion.span>
         </div>
         <span className="mt-1 h-5 w-20 rounded-full bg-[var(--accent)]" />
@@ -714,9 +718,9 @@ const CareMock = () => (
         </span>
       </div>
       <span className="text-[10px] font-semibold leading-tight text-gray-700 dark:text-gray-200">
-        Page
+        <Tx>{"Page"}</Tx>
         <br />
-        speed
+        <Tx>{"speed"}</Tx>
       </span>
     </motion.div>
 
@@ -735,10 +739,10 @@ const CareMock = () => (
       </span>
       <span className="leading-tight">
         <span className="block text-[9px] font-semibold text-gray-800 dark:text-gray-100">
-          New feature live
+          <Tx>{"New feature live"}</Tx>
         </span>
         <span className="block text-[9px] font-semibold text-[var(--accent-ink)]">
-          Booking page
+          <Tx>{"Booking page"}</Tx>
         </span>
       </span>
     </motion.div>
@@ -747,7 +751,7 @@ const CareMock = () => (
       delay={2.6}
       className="bottom-3 left-7 -rotate-3 whitespace-nowrap"
     >
-      I keep it running
+      <Tx>{"I keep it running"}</Tx>
     </HandNote>
   </>
 );
@@ -755,6 +759,7 @@ const CareMock = () => (
 const services = [
   {
     title: "Websites for businesses and clubs",
+    href: "/services/website-development",
     body: "A fast, clear site your customers can find on Google, with an admin panel so you can change the content yourself.",
     includes: [
       "Design and build",
@@ -768,6 +773,7 @@ const services = [
   },
   {
     title: "Web apps and SaaS",
+    href: "/services/web-app-saas-development",
     body: "Booking, dashboards, client portals, internal tools: the logic, the database and the interface, built as one product.",
     includes: ["Accounts and roles", "Payments", "APIs", "Dashboards"],
     mock: <AppMock />,
@@ -776,6 +782,7 @@ const services = [
   },
   {
     title: "Shopify stores",
+    href: "/services/shopify-store-development",
     body: "An online shop set up and customized to your brand, ready to take orders in Morocco or abroad.",
     includes: ["Theme customization", "Catalogue", "Promotions", "Checkout"],
     mock: <ShopMock />,
@@ -785,6 +792,7 @@ const services = [
   },
   {
     title: "Care and improvements",
+    href: "/services/website-maintenance",
     body: "Already have a site or app? I fix what is broken, speed it up and add the features you need next.",
     includes: ["Bug fixes", "Performance", "New features", "Monthly upkeep"],
     mock: <CareMock />,
@@ -794,6 +802,7 @@ const services = [
 ];
 
 const Card = ({ s }: { s: (typeof services)[number] }) => {
+  const { t, h, lang } = useT();
   const ref = useRef(null);
   // Each card watches itself, so every illustration plays when *its* card is on screen.
   const { plays, initial, animate } = usePlays(ref, 0.6);
@@ -822,19 +831,25 @@ const Card = ({ s }: { s: (typeof services)[number] }) => {
         <h3 className="flex items-center gap-2.5 text-2xl font-semibold">
           {"logo" in s && s.logo}
           <span className="border-b-[3px] border-[var(--accent)] pb-0.5">
-            {s.title}
+            {t(s.title)}
           </span>
         </h3>
         <p className="leading-relaxed text-gray-600 dark:text-gray-300">
-          {s.body}
+          {t(s.body)}
         </p>
+        <Link
+          href={h(`/services/${serviceIn(lang, s.href.split("/").pop()!).slug}`)}
+          className="w-fit font-semibold underline decoration-[var(--accent)] decoration-2 underline-offset-4 hover:text-[var(--accent-ink)]"
+        >
+          {lang === "fr" ? "En savoir plus" : `More about ${s.title.toLowerCase()}`}
+        </Link>
         <ul className="mt-auto flex flex-wrap gap-2 pt-2">
           {s.includes.map((x) => (
             <li
               key={x}
               className="rounded-full border border-[color-mix(in_srgb,var(--accent)_40%,transparent)] bg-[var(--accent-soft)] px-3 py-1 text-sm text-[var(--accent-ink)]"
             >
-              {x}
+              {t(x)}
             </li>
           ))}
         </ul>

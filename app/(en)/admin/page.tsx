@@ -63,7 +63,8 @@ const Move = ({ action, id }: { action: (f: FormData) => Promise<void>; id: numb
 
 const blank: Omit<Project, 'id'> = {
     section: 'more', position: 0, visible: true, name: '', kind: '', year: String(new Date().getFullYear()), image: '', need: '', built: '', stack: [],
-    href: '', label: '', note: '', credit: '', accent: '#0284c7', accent_ink: '#0369a1', accent_ink_dark: '#38bdf8'
+    href: '', label: '', note: '', credit: '', accent: '#0284c7', accent_ink: '#0369a1', accent_ink_dark: '#38bdf8',
+    kind_fr: '', need_fr: '', built_fr: '', note_fr: ''
 };
 
 const ProjectForm = ({ p, id }: { p: Omit<Project, 'id'>; id?: number }) => (
@@ -117,6 +118,17 @@ const ProjectForm = ({ p, id }: { p: Omit<Project, 'id'>; id?: number }) => (
                     </label>
                 ))}
             </div>
+        </fieldset>
+        <fieldset className="mt-6 grid gap-4 sm:grid-cols-2">
+            <legend className="mb-3 text-sm font-semibold text-gray-900 dark:text-white">
+                French, for /fr <span className={hint}>· leave empty to show the English text</span>
+            </legend>
+            <div className="sm:col-span-2">
+                <Text name="kind_fr" title="Kind" value={p.kind_fr} placeholder="Site de club + espace d'administration" />
+            </div>
+            <Text name="need_fr" title="The need" value={p.need_fr} area={3} />
+            <Text name="built_fr" title="What I built" value={p.built_fr} area={3} />
+            <Text name="note_fr" title="Handwritten badge" value={p.note_fr} placeholder="le staff le met à jour" />
         </fieldset>
         <div className="mt-5">
             <Visible on={p.visible} />
@@ -278,17 +290,27 @@ const SkillsTab = ({ skills }: { skills: Skill[] }) => {
 /* Resume */
 
 const ResumeTab = async () => {
-    const data = await getResume();
+    const [en, fr] = await Promise.all([getResume('en'), getResume('fr')]);
     return (
-        <section>
-            <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Resume page</h2>
-            <p className="mt-0.5 max-w-2xl text-sm text-gray-600 dark:text-gray-400">
-                Everything on <code>/resume</code>: summary, at-a-glance rows, experience, skills, education and highlights. Edit the JSON and save; it is checked before anything changes.
-            </p>
-            <ActionForm action={saveResume} submit="Save resume" className="mt-4">
-                <textarea name="json" defaultValue={JSON.stringify(data, null, 2)} rows={32} spellCheck={false} className={`${field} font-mono text-[13px] leading-relaxed`} />
-            </ActionForm>
-        </section>
+        <div className="flex flex-col gap-12">
+            {(
+                [
+                    ['en', 'Resume page', '/resume', en],
+                    ['fr', 'French resume page', '/fr/resume', fr]
+                ] as const
+            ).map(([lang, title, path, data]) => (
+                <section key={lang}>
+                    <h2 className="text-lg font-semibold text-gray-900 dark:text-white">{title}</h2>
+                    <p className="mt-0.5 max-w-2xl text-sm text-gray-600 dark:text-gray-400">
+                        Everything on <code>{path}</code>: summary, at-a-glance rows, experience, skills, education and highlights. Edit the JSON and save; it is checked before anything changes.
+                    </p>
+                    <ActionForm action={saveResume} submit={lang === 'fr' ? 'Save French resume' : 'Save resume'} className="mt-4">
+                        <input type="hidden" name="lang" value={lang} />
+                        <textarea name="json" defaultValue={JSON.stringify(data, null, 2)} rows={32} spellCheck={false} className={`${field} font-mono text-[13px] leading-relaxed`} />
+                    </ActionForm>
+                </section>
+            ))}
+        </div>
     );
 };
 

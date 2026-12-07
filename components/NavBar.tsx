@@ -7,6 +7,8 @@ import { ExternalLink, Menu, X } from "lucide-react";
 import Logo from "@/assets/Logo.png";
 import ThemeButton from "./ThemeButton";
 import { Stroke } from "./Doodle";
+import { useT } from "./LangProvider";
+import LangSelect from "./LangSelect";
 
 const links = [
   { label: "Work", id: "Projects" },
@@ -28,6 +30,7 @@ const Squiggle = () => (
 
 const NavBar = () => {
   const pathname = usePathname();
+  const { lang, t, h } = useT();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<string | null>(null);
@@ -63,7 +66,7 @@ const NavBar = () => {
   // The admin dashboard has its own header.
   if (pathname.startsWith("/admin")) return null;
 
-  const onResume = pathname === "/resume";
+  const onResume = pathname.endsWith("/resume");
   const solid = scrolled || open;
   const focus =
     "rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-main";
@@ -76,8 +79,8 @@ const NavBar = () => {
           : "border-b border-transparent"
       }`}
     >
-      <nav aria-label="Main" className="mx-auto flex h-16 w-11/12 max-w-6xl items-center justify-between sm:h-[4.5rem]">
-        <Link href="/#Home" onClick={() => setOpen(false)} className={`flex items-center gap-2.5 ${focus}`}>
+      <nav aria-label={t("Main")} className="mx-auto flex h-16 w-11/12 max-w-6xl items-center justify-between sm:h-[4.5rem]">
+        <Link href={h("/#Home")} onClick={() => setOpen(false)} className={`flex items-center gap-2.5 ${focus}`}>
           <Image src={Logo} alt="" width={36} height={36} quality={100} placeholder="blur" priority />
           <span className="text-lg font-semibold tracking-[-0.01em]">Youness Jellouli</span>
         </Link>
@@ -89,7 +92,7 @@ const NavBar = () => {
               return (
                 <li key={id}>
                   <Link
-                    href={`/#${id}`}
+                    href={h(`/#${id}`)}
                     aria-current={isActive ? "location" : undefined}
                     className={`relative font-medium transition-colors ${focus} ${
                       isActive
@@ -97,7 +100,7 @@ const NavBar = () => {
                         : "text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"
                     }`}
                   >
-                    {label}
+                    {t(label)}
                     {isActive && <Squiggle key={id} />}
                   </Link>
                 </li>
@@ -105,7 +108,7 @@ const NavBar = () => {
             })}
             <li>
               <Link
-                href="/resume"
+                href={h("/resume")}
                 target="_blank"
                 rel="noopener"
                 aria-current={onResume ? "page" : undefined}
@@ -115,28 +118,30 @@ const NavBar = () => {
                     : "text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"
                 }`}
               >
-                Resume
+                {t("Resume")}
                 <ExternalLink size={15} aria-hidden className="text-primary-main" />
-                <span className="sr-only">(opens in a new tab)</span>
+                <span className="sr-only">{t("(opens in a new tab)")}</span>
                 {onResume && <Squiggle />}
               </Link>
             </li>
           </ul>
           <div className="flex items-center gap-4">
             <ThemeButton />
-            <Link href="/#Contact" className={`btn !py-1.5 font-medium ${focus}`}>
-              Start a project
+            <Link href={h("/#Contact")} className={`btn !py-1.5 font-medium ${focus}`}>
+              {t("Start a project")}
             </Link>
+            <LangSelect path={pathname} lang={lang} focus={focus} />
           </div>
         </div>
 
         <div className="flex items-center gap-3 md:hidden">
+          <LangSelect path={pathname} lang={lang} focus={focus} />
           <ThemeButton />
           <button
             type="button"
             aria-expanded={open}
             aria-controls="mobile-nav"
-            aria-label={open ? "Close menu" : "Open menu"}
+            aria-label={open ? t("Close menu") : t("Open menu")}
             onClick={() => setOpen((o) => !o)}
             className={`-mr-2 flex h-10 w-10 items-center justify-center ${focus}`}
           >
@@ -151,7 +156,7 @@ const NavBar = () => {
         className="border-t border-primary-main/15 md:hidden"
       >
         <ul className="mx-auto flex w-11/12 max-w-6xl flex-col py-4">
-          {[...links.map((l) => ({ label: l.label, href: `/#${l.id}` })), { label: "Resume", href: "/resume", external: true }].map(
+          {[...links.map((l) => ({ label: t(l.label), href: h(`/#${l.id}`) })), { label: t("Resume"), href: h("/resume"), external: true }].map(
             ({ label, href, external }: { label: string; href: string; external?: boolean }) => (
               <li key={href}>
                 <Link
@@ -164,7 +169,7 @@ const NavBar = () => {
                   {external && (
                     <>
                       <ExternalLink size={20} aria-hidden className="text-primary-main" />
-                      <span className="sr-only">(opens in a new tab)</span>
+                      <span className="sr-only">{t("(opens in a new tab)")}</span>
                     </>
                   )}
                 </Link>
@@ -172,8 +177,8 @@ const NavBar = () => {
             ),
           )}
           <li className="pt-4 pb-2">
-            <Link href="/#Contact" onClick={() => setOpen(false)} className={`btn block text-center text-lg ${focus}`}>
-              Start a project
+            <Link href={h("/#Contact")} onClick={() => setOpen(false)} className={`btn block text-center text-lg ${focus}`}>
+              {t("Start a project")}
             </Link>
           </li>
         </ul>

@@ -5,6 +5,7 @@ import type { Project, ResumeData } from '@/lib/db';
 import { hand } from './hand';
 import { StackLine } from './TechLogo';
 import { Company, Credit, Masked } from './Company';
+import { useT } from './LangProvider';
 
 const contact = {
     email: 'younessjellouli12@gmail.com',
@@ -25,6 +26,7 @@ const Heading = ({ children, note }: { children: React.ReactNode; note?: string 
 const card = 'rounded-2xl border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-900';
 
 const Resume = ({ data, projectList }: { data: ResumeData; projectList: Project[] }) => {
+    const { t } = useT();
     const { resume, experience: resumeExperience, skills: resumeSkills, education, highlights } = data;
     const projects = projectList.map((p) => ({ ...p, text: p.section === 'featured' ? p.built : '', stack: p.section === 'featured' ? p.stack : [] }));
     return (
@@ -34,12 +36,12 @@ const Resume = ({ data, projectList }: { data: ResumeData; projectList: Project[
             <div className="lg:col-span-7">
                 <h1 className="text-5xl font-bold leading-[1.05] tracking-[-0.03em] sm:text-7xl">Youness Jellouli</h1>
                 <p className="mt-5 max-w-xl text-2xl font-semibold leading-snug [text-wrap:balance] sm:text-3xl">
-                    Tech Lead and <span className="border-b-4 border-primary-main">full-stack developer</span>. I take web products from spec to production.
+                    {t('Tech Lead and')} <span className="border-b-4 border-primary-main">{t('full-stack developer')}</span>. {t('I take web products from spec to production.')}
                 </p>
                 <p className="mt-6 max-w-2xl text-lg leading-relaxed text-gray-600 dark:text-gray-300"><Masked text={resume.summary} /></p>
                 <div className="mt-8 flex flex-wrap gap-3">
                     <a href={contact.cv} target="_blank" rel="noopener" className="btn inline-flex items-center gap-2 text-lg">
-                        <Download className="h-5 w-5" aria-hidden /> Download CV
+                        <Download className="h-5 w-5" aria-hidden /> {t('Download CV')}
                     </a>
                     <a href={contact.linkedin} target="_blank" rel="noopener" className="btn-bordered inline-flex items-center gap-2 text-lg">
                         <Linkedin className="h-5 w-5" aria-hidden /> LinkedIn
@@ -64,10 +66,10 @@ const Resume = ({ data, projectList }: { data: ResumeData; projectList: Project[
                         height={224}
                         priority
                         className="h-56 w-56 rounded-full border-4 border-gray-900 bg-primary-main dark:border-white"
-                        alt="Portrait of Youness Jellouli"
+                        alt={t('Portrait of Youness Jellouli')}
                     />
                     <span aria-hidden className={`${hand.className} absolute top-6 -left-24 hidden -rotate-6 sm:block text-2xl text-gray-600 dark:text-gray-300`}>
-                        hi, that&apos;s me
+                        {t("hi, that's me")}
                     </span>
                 </div>
                 <dl className={`${card} w-full divide-y divide-gray-200 px-6 dark:divide-gray-700`}>
@@ -83,7 +85,7 @@ const Resume = ({ data, projectList }: { data: ResumeData; projectList: Project[
 
         {/* Experience: a timeline, newest first */}
         <section id="Experience" className="scroll-mt-28 pt-12 pb-10">
-            <Heading note="newest first">Experience</Heading>
+            <Heading note={t('newest first')}>{t('Experience')}</Heading>
             <ol className="relative mt-14 border-l-2 border-gray-200 dark:border-gray-700">
                 {resumeExperience.map((x) => (
                     <li key={x.org + x.period} className="relative pb-12 pl-8 last:pb-0 sm:pl-12">
@@ -96,7 +98,7 @@ const Resume = ({ data, projectList }: { data: ResumeData; projectList: Project[
                                 <span className="tabular-nums">{x.period}</span>
                                 <span>·</span>
                                 <span>{x.place}</span>
-                                {x.current && <span className="rounded-full bg-primary-main px-2.5 py-0.5 text-xs text-white">Current role</span>}
+                                {x.current && <span className="rounded-full bg-primary-main px-2.5 py-0.5 text-xs text-white">{t('Current role')}</span>}
                             </div>
                             <h3 className="mt-2 text-2xl font-bold">
                                 {x.role} <span className="text-primary-main">
@@ -122,7 +124,7 @@ const Resume = ({ data, projectList }: { data: ResumeData; projectList: Project[
 
         {/* Projects */}
         <section id="Projects" className="scroll-mt-28 pt-24 pb-10">
-            <Heading note="live, click through">Shipped projects</Heading>
+            <Heading note={t('live, click through')}>{t('Shipped projects')}</Heading>
             <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {projects.map((p) => {
                     const body = (
@@ -130,7 +132,7 @@ const Resume = ({ data, projectList }: { data: ResumeData; projectList: Project[
                             <div className="relative aspect-video overflow-hidden rounded-t-2xl border-b border-gray-200 bg-gray-100 dark:border-gray-700 dark:bg-gray-800">
                                 <Image
                                     src={p.image}
-                                    alt={`${p.name} screenshot`}
+                                    alt={`${p.name} ${t('screenshot')}`}
                                     fill
                                     sizes="(min-width: 1024px) 360px, (min-width: 640px) 46vw, 92vw"
                                     className="h-full w-full object-cover object-top transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.03]"
@@ -177,7 +179,7 @@ const Resume = ({ data, projectList }: { data: ResumeData; projectList: Project[
 
         {/* Skills */}
         <section id="Skills" className="scroll-mt-28 pt-24 pb-10">
-            <Heading>Skills</Heading>
+            <Heading>{t('Skills')}</Heading>
             <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {resumeSkills.map((g) => (
                     <div key={g.group} className={`${card} p-6`}>
@@ -193,7 +195,7 @@ const Resume = ({ data, projectList }: { data: ResumeData; projectList: Project[
         {/* Education + highlights */}
         <section id="Education" className="scroll-mt-28 grid gap-14 pt-24 pb-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
-                <Heading>Education</Heading>
+                <Heading>{t('Education')}</Heading>
                 <ol className="mt-10 divide-y divide-gray-200 dark:divide-gray-700">
                     {education.map((e) => (
                         <li key={e.degree} className="grid gap-1 py-5 sm:grid-cols-[8rem_1fr] sm:gap-6">
@@ -207,7 +209,7 @@ const Resume = ({ data, projectList }: { data: ResumeData; projectList: Project[
                 </ol>
             </div>
             <div className="lg:col-span-5">
-                <Heading>Highlights</Heading>
+                <Heading>{t('Highlights')}</Heading>
                 <ul className="mt-10 divide-y divide-gray-200 dark:divide-gray-700">
                     {highlights.map((h) => (
                         <li key={h.title} className="py-5">
@@ -224,19 +226,19 @@ const Resume = ({ data, projectList }: { data: ResumeData; projectList: Project[
             <div className="rounded-3xl bg-gray-900 p-8 text-white ring-1 ring-gray-700 sm:p-12">
                 <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
                     <div className="lg:col-span-6">
-                        <h2 className="text-4xl font-semibold [text-wrap:balance] sm:text-5xl">Hiring for a full-stack or lead role?</h2>
+                        <h2 className="text-4xl font-semibold [text-wrap:balance] sm:text-5xl">{t('Hiring for a full-stack or lead role?')}</h2>
                         <p className="mt-4 text-lg text-gray-300">
-                            Send me the role and a little about the team. English, French or Arabic all work.
+                            {t('Send me the role and a little about the team. English, French or Arabic all work.')}
                         </p>
                         <a href={contact.cv} target="_blank" rel="noopener" className="btn mt-8 inline-flex items-center gap-2 text-lg">
-                            <Download className="h-5 w-5" aria-hidden /> Download CV (PDF)
+                            <Download className="h-5 w-5" aria-hidden /> {t('Download CV (PDF)')}
                         </a>
                     </div>
                     <ul className="flex flex-col gap-3 lg:col-span-6">
                         {[
                             { href: `mailto:${contact.email}`, Icon: Mail, label: 'Email', value: contact.email },
                             { href: contact.linkedin, Icon: Linkedin, label: 'LinkedIn', value: 'youness-jellouli' },
-                            { href: contact.tel, Icon: Phone, label: 'Phone and WhatsApp', value: contact.phone },
+                            { href: contact.tel, Icon: Phone, label: t('Phone and WhatsApp'), value: contact.phone },
                             { href: contact.github, Icon: Github, label: 'GitHub', value: 'JellYouness' }
                         ].map(({ href, Icon, label, value }) => (
                             <li key={label}>

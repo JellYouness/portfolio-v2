@@ -4,6 +4,7 @@ import { Bot, Braces, Briefcase, Database, MonitorSmartphone, Server, Workflow, 
 import type { TechView } from '@/lib/marks';
 import { hand } from './hand';
 import { Company } from './Company';
+import { useT } from './LangProvider';
 
 // Group icon by title; a renamed or new group falls back to Braces.
 const groupIcons: Record<string, LucideIcon> = { interface: MonitorSmartphone, backend: Server, data: Database, 'ci/cd & cloud': Workflow, languages: Braces, ai: Bot };
@@ -26,6 +27,7 @@ const edge = (i: number, cols: number) => (i % cols === 0 ? 0 : i % cols === col
 const show = 'opacity-0 transition duration-200 ease-out motion-safe:translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0';
 
 const Tip = ({ t, idx, id, c }: { t: Tech; idx: number; id: string; c: string }) => {
+    const { t: tr, lang } = useT();
     const n = t.projects.length;
     return (
         <>
@@ -43,7 +45,7 @@ const Tip = ({ t, idx, id, c }: { t: Tech; idx: number; id: string; c: string })
                     <>
                         <span className="mt-2.5 flex items-baseline gap-2">
                             <span className={`${hand.className} text-4xl leading-none text-primary-main`}>{n}</span>
-                            <span className="text-sm font-semibold">shipped project{n > 1 ? 's' : ''}</span>
+                            <span className="text-sm font-semibold">{lang === 'fr' ? `projet${n > 1 ? 's' : ''} livré${n > 1 ? 's' : ''}` : `shipped project${n > 1 ? 's' : ''}`}</span>
                         </span>
                         <span className="mt-2 flex flex-wrap gap-1.5">
                             {t.projects.map((p) => (
@@ -54,13 +56,13 @@ const Tip = ({ t, idx, id, c }: { t: Tech; idx: number; id: string; c: string })
                         </span>
                     </>
                 ) : (
-                    !t.roles.length && <span className={`${hand.className} mt-2 block text-2xl leading-none text-primary-main`}>part of my everyday toolkit</span>
+                    !t.roles.length && <span className={`${hand.className} mt-2 block text-2xl leading-none text-primary-main`}>{tr('part of my everyday toolkit')}</span>
                 )}
                 {t.roles.length > 0 && (
                     <span className="mt-3 flex items-start gap-1.5 text-xs text-gray-600 dark:text-gray-400">
                         <Briefcase aria-hidden className="mt-px h-3.5 w-3.5 shrink-0" />
                         <span>
-                            Used at{' '}
+                            {tr('Used at')}{' '}
                             {t.roles.map((r, i) => (
                                 <span key={r}>
                                     {i > 0 && ', '}
@@ -81,17 +83,18 @@ const Tip = ({ t, idx, id, c }: { t: Tech; idx: number; id: string; c: string })
     );
 };
 
-const Techs = ({ groups }: { groups: { title: string; techs: Tech[] }[] }) => {
+const Techs = ({ groups }: { groups: { title: string; label?: string; techs: Tech[] }[] }) => {
+    const { t } = useT();
     const reduce = useReducedMotion();
     let n = 0; // running tile index, for the stagger and tooltip ids
 
     return (
         <section id="Skills" className="w-11/12 max-w-6xl mx-auto pt-24 pb-10">
             <h2 className="text-4xl sm:text-5xl font-semibold text-center [text-wrap:balance]">
-                <span className="border-b-4 border-primary-main">Tech stack</span>
+                <span className="border-b-4 border-primary-main">{t('Tech stack')}</span>
             </h2>
             <p className="mt-6 text-lg text-center text-gray-600 dark:text-gray-300 max-w-xl mx-auto">
-                The tools I ship with. Hover one to see where it&apos;s running.
+                {t("The tools I ship with. Hover one to see where it's running.")}
             </p>
 
             <div className="mt-16 grid gap-x-8 gap-y-10 lg:grid-cols-2">
@@ -102,7 +105,7 @@ const Techs = ({ groups }: { groups: { title: string; techs: Tech[] }[] }) => {
                         <legend className="relative isolate -ml-1 px-3 pt-1.5 before:absolute before:inset-x-0 before:top-0 before:bottom-[calc(50%-1px)] before:-z-10 before:rounded-t-xl before:border-2 before:border-b-0 before:border-primary-main/30 before:bg-white dark:before:bg-[#182030]">
                             <h3 className="flex items-center gap-2.5 text-primary-main">
                                 <GroupIcon title={g.title} />
-                                <span className={`${hand.className} text-3xl leading-none`}>{g.title}</span>
+                                <span className={`${hand.className} text-3xl leading-none`}>{g.label ?? g.title}</span>
                             </h3>
                         </legend>
                         <ul className="mt-2 grid grid-cols-3 gap-x-3 gap-y-1 sm:grid-cols-4">

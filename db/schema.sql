@@ -18,8 +18,16 @@ create table if not exists projects (
   credit text,
   accent text not null default '#0284c7',
   accent_ink text not null default '#0369a1',
-  accent_ink_dark text not null default '#38bdf8'
+  accent_ink_dark text not null default '#38bdf8',
+  kind_fr text not null default '',     -- French text for /fr; empty falls back to English
+  need_fr text not null default '',
+  built_fr text not null default '',
+  note_fr text not null default ''
 );
+
+-- Added for the French site (2026-12-07):
+-- alter table projects add column if not exists kind_fr text not null default '', add column if not exists need_fr text not null default '',
+--   add column if not exists built_fr text not null default '', add column if not exists note_fr text not null default '';
 
 create table if not exists skills (
   id serial primary key,

@@ -1,5 +1,7 @@
 import 'server-only';
 import { neon } from '@neondatabase/serverless';
+import { hasCaseStudy } from './slug';
+import { credit, type Lang } from './i18n';
 
 export const sql = neon(process.env.DATABASE_URL!);
 
@@ -22,6 +24,11 @@ export type Project = {
     accent: string;
     accent_ink: string;
     accent_ink_dark: string;
+    // French text for /fr; empty falls back to English.
+    kind_fr: string;
+    need_fr: string;
+    built_fr: string;
+    note_fr: string;
 };
 
 export type Skill = {
@@ -54,7 +61,17 @@ export const getSkills = async (all = false) => {
     return all ? rows : rows.filter((s) => s.visible);
 };
 
-export const getResume = async () => {
-    const [row] = await sql`select data from content where key = 'resume'`;
-    return row.data as ResumeData;
+// French resume lives under 'resume_fr'; until it exists /fr/resume shows the English one.
+export const getResume = async (lang: Lang = 'en') => {
+    const rows = await sql`select key, data from content where key in ('resume', 'resume_fr')`;
+    const pick = (k: string) => rows.find((r) => r.key === k)?.data as ResumeData | undefined;
+    return (lang === 'fr' && pick('resume_fr')) || pick('resume')!;
 };
+
+/** The project as shown in `lang`: French fields when filled in, English otherwise. */
+export const localizeProject = (p: Project, lang: Lang): Project =>
+    lang === 'en'
+        ? p
+        : { ...p, kind: p.kind_fr || p.kind, need: p.need_fr || p.need, built: p.built_fr || p.built, note: p.note_fr || p.note, credit: p.credit && credit(lang, p.credit) };
+
+export const getCaseStudies = async () => (await getProjects()).filter(hasCaseStudy);

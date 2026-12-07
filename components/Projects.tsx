@@ -5,10 +5,13 @@ import { StackLine } from './TechLogo';
 import { Credit } from './Company';
 import Image from 'next/image';
 import { useRef } from 'react';
+import Link from 'next/link';
+import { hasCaseStudy, slug } from '@/lib/slug';
 import petTrackerGallery from '@/utils/projectsGallery/petTrackerGallery';
 import type { Project } from '@/lib/db';
 import ProjectGallery from './ProjectGallery';
 import { hand } from './hand';
+import { useT } from './LangProvider';
 import { usePlays, v, wiggle } from './Services';
 
 // shortcut: galleries are static imports keyed by project name; move them to the DB if more projects need one.
@@ -26,6 +29,7 @@ const Heading = ({ children }: { children: React.ReactNode }) => (
 );
 
 const FeaturedRow = ({ p, flip }: { p: Featured; flip: boolean }) => {
+    const { t, h } = useT();
     const ref = useRef(null);
     // Each project plays its entrance the first time it is on screen; coming back only wiggles the badge.
     const { initial, animate } = usePlays(ref, 0.3);
@@ -42,7 +46,7 @@ const FeaturedRow = ({ p, flip }: { p: Featured; flip: boolean }) => {
                 href={p.href ?? undefined}
                 target="_blank"
                 rel="noreferrer"
-                aria-label={`Open ${p.label} in a new tab`}
+                aria-label={`${t('Open')} ${p.label} ${t('in a new tab')}`}
                 variants={v({ opacity: 0, y: 50, x: side * 40, rotate: side * 2 }, { opacity: 1, y: 0, x: 0, rotate: 0 }, { type: 'spring', stiffness: 140, damping: 18 })}
                 className={`group relative block lg:col-span-7 ${flip ? 'lg:order-2 lg:col-start-6' : ''}`}
             >
@@ -56,7 +60,7 @@ const FeaturedRow = ({ p, flip }: { p: Featured; flip: boolean }) => {
                         <span className="truncate rounded-full bg-gray-100 px-3 py-0.5 text-xs text-gray-500 dark:bg-gray-800 dark:text-gray-400">{p.label}</span>
                         <ArrowUpRight className="ml-auto h-4 w-4 shrink-0 text-gray-400 transition duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--accent)]" />
                     </div>
-                    <Image src={p.image} alt={`${p.name} homepage`} width={1600} height={1000} sizes="(min-width: 1024px) 680px, 92vw" className="h-auto w-full" />
+                    <Image src={p.image} alt={`${p.name} ${t('homepage')}`} width={1600} height={1000} sizes="(min-width: 1024px) 680px, 92vw" className="h-auto w-full" />
                 </div>
                 {/* badge pinned to the screenshot's bottom edge, half on, half off */}
                 <motion.span
@@ -77,8 +81,8 @@ const FeaturedRow = ({ p, flip }: { p: Featured; flip: boolean }) => {
                 </motion.h3>
                 <dl className="mt-6 flex flex-col gap-5">
                     {[
-                        ['the need', p.need],
-                        ['what I built', p.built]
+                        [t('the need'), p.need],
+                        [t('what I built'), p.built]
                     ].map(([label, text], i) => (
                         <motion.div key={label} variants={v({ opacity: 0, y: 14 }, { opacity: 1, y: 0 }, { duration: 0.5, ease, delay: 0.32 + i * 0.1 })}>
                             <dt className={`${hand.className} text-3xl leading-none sm:text-4xl text-[var(--accent-ink)]`}>{label}</dt>
@@ -97,9 +101,14 @@ const FeaturedRow = ({ p, flip }: { p: Featured; flip: boolean }) => {
                             rel="noreferrer"
                             className="inline-flex items-center gap-1 border-b-2 border-[var(--accent)] pb-0.5 font-semibold transition-colors hover:text-[var(--accent-ink)]"
                         >
-                            Visit {p.label}
+                            {t('Visit')} {p.label}
                             <ArrowUpRight className="h-4 w-4" />
                         </a>
+                        {hasCaseStudy(p) && (
+                            <Link href={h(`/projects/${slug(p.name)}`)} className="font-semibold text-gray-600 underline decoration-[var(--accent)] decoration-2 underline-offset-4 hover:text-[var(--accent-ink)] dark:text-gray-300">
+                                {t('Read the case study')}
+                            </Link>
+                        )}
                         {p.credit && (
                             <span className="text-sm text-gray-500 dark:text-gray-400">
                                 <Credit text={p.credit} />
@@ -113,6 +122,7 @@ const FeaturedRow = ({ p, flip }: { p: Featured; flip: boolean }) => {
 };
 
 const MoreCard = ({ w, i }: { w: More; i: number }) => {
+    const { t } = useT();
     const ref = useRef(null);
     const inView = useInView(ref, { amount: 0.4, once: true });
     const reduce = useReducedMotion();
@@ -132,7 +142,7 @@ const MoreCard = ({ w, i }: { w: More; i: number }) => {
             <div className="relative aspect-video overflow-hidden bg-gray-100 dark:bg-gray-800">
                 <Image
                     src={w.image}
-                    alt={`${w.name} screenshot`}
+                    alt={`${w.name} ${t('screenshot')}`}
                     fill
                     sizes="(min-width: 1024px) 380px, (min-width: 640px) 46vw, 92vw"
                     className="h-full w-full object-contain object-top transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.03]"
@@ -183,13 +193,14 @@ const MoreCard = ({ w, i }: { w: More; i: number }) => {
 };
 
 const Projects = ({ projects }: { projects: Project[] }) => {
+    const { t } = useT();
     const featured = projects.filter((p) => p.section === 'featured');
     const moreWork = projects.filter((p) => p.section === 'more');
     return (
     <section id="Projects" className="w-11/12 max-w-6xl mx-auto pt-24 pb-10">
-        <Heading>Work I&apos;ve shipped</Heading>
+        <Heading>{t("Work I've shipped")}</Heading>
         <p className="mt-6 text-lg text-center text-gray-600 dark:text-gray-300 max-w-xl mx-auto">
-            A few projects that are live right now: what the client needed, and what I built for them.
+            {t('A few projects that are live right now: what the client needed, and what I built for them.')}
         </p>
 
         <ul className="mt-16 flex flex-col gap-24 lg:gap-32">
@@ -200,7 +211,7 @@ const Projects = ({ projects }: { projects: Project[] }) => {
 
         <div className="mt-32">
             <h3 className="text-2xl font-semibold sm:text-3xl">
-                More work <span className={`${hand.className} ml-2 text-2xl font-normal text-primary-main`}>built with the same care</span>
+                {t('More work')} <span className={`${hand.className} ml-2 text-2xl font-normal text-primary-main`}>{t('built with the same care')}</span>
             </h3>
             <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-12">
                 {moreWork.map((w, i) => (

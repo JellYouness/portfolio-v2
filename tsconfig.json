@@ -31,7 +31,6 @@
   "include": [
     "**/*.ts",
     "**/*.tsx",
-    ".next-hero/types/**/*.ts",
     ".next/types/**/*.ts",
     "next-env.d.ts"
   ],

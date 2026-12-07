@@ -18,6 +18,8 @@ import {
 import { useRef } from "react";
 import { hand } from "./hand";
 import { CountUp, PlayCtx, S, T, usePlays, v } from "./Services";
+import { Tx, useT } from "./LangProvider";
+import { processSteps } from "@/lib/steps";
 
 // "How a project runs" as a storyboard: each step shows the thing the client actually gets at that point.
 // The steps play one after another (STEP seconds apart) the first time the section scrolls into view.
@@ -69,7 +71,7 @@ const TalkArt = ({ d }: { d: number }) => (
           Youness
         </span>
         <span className="flex items-center gap-1 text-[8px] text-gray-500 dark:text-gray-400">
-          <span className="h-1.5 w-1.5 rounded-full bg-primary-main" /> online
+          <span className="h-1.5 w-1.5 rounded-full bg-primary-main" /> <Tx>online</Tx>
         </span>
       </span>
     </div>
@@ -78,13 +80,13 @@ const TalkArt = ({ d }: { d: number }) => (
         variants={pop(d + 0.3, true)}
         className="max-w-[85%] self-start rounded-xl rounded-bl-sm bg-gray-900 px-2.5 py-1.5 text-[10px] text-white dark:bg-gray-700"
       >
-        We want online booking for our club.
+        <Tx>{"We want online booking for our club."}</Tx>
       </motion.p>
       <motion.p
         variants={pop(d + 0.65, true)}
         className="max-w-[85%] self-end rounded-xl rounded-br-sm bg-primary-main px-2.5 py-1.5 text-[10px] font-medium text-white"
       >
-        Got it. I&apos;ll send a scope and a quote.
+        <Tx>{"Got it. I'll send a scope and a quote."}</Tx>
       </motion.p>
       <motion.div
         variants={pop(d + 1, true)}
@@ -94,7 +96,7 @@ const TalkArt = ({ d }: { d: number }) => (
           <FileText className="h-3 w-3" strokeWidth={2} />
         </span>
         <span className="text-[9px] font-semibold text-gray-800 dark:text-gray-100">
-          scope-and-quote.pdf
+          <Tx>scope-and-quote.pdf</Tx>
         </span>
       </motion.div>
     </div>
@@ -218,7 +220,7 @@ const DesignArt = ({ d }: { d: number }) => (
       variants={pop(d + 1.9)}
       className="absolute right-2 top-2 flex items-center gap-1 rounded-full bg-primary-main px-2 py-0.5 text-[9px] font-semibold text-white shadow-lg"
     >
-      <Check className="h-2.5 w-2.5" strokeWidth={3} /> Approved
+      <Check className="h-2.5 w-2.5" strokeWidth={3} /> <Tx>Approved</Tx>
     </motion.span>
   </>
 );
@@ -239,7 +241,7 @@ const BuildArt = ({ d }: { d: number }) => (
           className="flex items-center justify-between"
         >
           <span className="flex items-center gap-1 text-[8px] font-bold text-gray-800 dark:text-gray-100">
-            <span className="h-2 w-2 rounded-full bg-primary-main" /> Padel Club
+            <span className="h-2 w-2 rounded-full bg-primary-main" /> <Tx>Padel Club</Tx>
           </span>
           <span className="flex gap-1.5">
             {[0, 1, 2].map((i) => (
@@ -253,7 +255,7 @@ const BuildArt = ({ d }: { d: number }) => (
               variants={fade(d + 0.5, true)}
               className="text-[10px] font-bold leading-tight text-gray-900 dark:text-white"
             >
-              Book your court in seconds
+              <Tx>{"Book your court in seconds"}</Tx>
             </motion.span>
             <motion.span
               variants={fade(d + 0.6, true)}
@@ -263,7 +265,7 @@ const BuildArt = ({ d }: { d: number }) => (
               variants={pop(d + 0.8, true)}
               className="mt-0.5 w-fit rounded-full bg-primary-main px-2 py-0.5 text-[7px] font-bold text-white"
             >
-              Book now
+              <Tx>{"Book now"}</Tx>
             </motion.span>
           </div>
           <motion.div
@@ -320,13 +322,13 @@ const BuildArt = ({ d }: { d: number }) => (
           variants={fade(d + 0.7, true)}
           className="text-[8px] font-bold text-gray-800 dark:text-gray-100"
         >
-          Hi Sara
+          <Tx>{"Hi Sara"}</Tx>
         </motion.span>
         <motion.div
           variants={pop(d + 0.9, true)}
           className="rounded-md bg-primary-main p-1.5 text-white"
         >
-          <span className="block text-[6px] opacity-80">Next booking</span>
+          <span className="block text-[6px] opacity-80"><Tx>Next booking</Tx></span>
           <span className="block whitespace-nowrap text-[7px] font-bold">
             Court 2 · 18:00
           </span>
@@ -376,7 +378,7 @@ const LaunchArt = ({ d }: { d: number }) => (
           <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary-main opacity-60" />
           <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-primary-main" />
         </span>
-        yourclub.ma is live
+        <Tx>{"yourclub.ma is live"}</Tx>
       </span>
       <div className="relative h-[4.5rem] w-[4.5rem]">
         <svg viewBox="0 0 60 60" className="h-full w-full -rotate-90">
@@ -413,7 +415,7 @@ const LaunchArt = ({ d }: { d: number }) => (
       </div>
       <p className="text-center leading-tight">
         <span className="block text-[8px] text-gray-500 dark:text-gray-400">
-          Monthly goal
+          <Tx>{"Monthly goal"}</Tx>
         </span>
         <span className="block text-[11px] font-bold tabular-nums text-gray-900 dark:text-white">
           <CountUp to={50000} delay={d + 0.4} /> MAD
@@ -438,10 +440,10 @@ const LaunchArt = ({ d }: { d: number }) => (
           </span>
           <span className="min-w-0 leading-tight">
             <span className="block truncate text-[9px] font-semibold text-gray-800 dark:text-gray-100">
-              {title}
+              <Tx>{title}</Tx>
             </span>
             <span className="block truncate text-[8px] font-semibold text-primary-dark dark:text-primary-light">
-              {sub}
+              <Tx>{sub}</Tx>
             </span>
           </span>
         </motion.div>
@@ -474,34 +476,11 @@ const LaunchArt = ({ d }: { d: number }) => (
   </>
 );
 
-const steps = [
-  {
-    title: "Talk",
-    body: "A short call about your goal and your users. I come back with a written scope and a quote.",
-    get: "A written scope and quote",
-    Art: TalkArt,
-  },
-  {
-    title: "Design",
-    body: "You see the main pages before any code is written, and we adjust them together.",
-    get: "Designs you approve first",
-    Art: DesignArt,
-  },
-  {
-    title: "Build",
-    body: "I build it and share a preview link along the way, so you can click through real pages.",
-    get: "A preview link, open any time",
-    Art: BuildArt,
-  },
-  {
-    title: "Launch",
-    body: "Domain, hosting and analytics set up. I stay available for fixes after launch.",
-    get: "Your site live, with support after",
-    Art: LaunchArt,
-  },
-];
+const arts = [TalkArt, DesignArt, BuildArt, LaunchArt];
+const steps = processSteps.map((s, i) => ({ ...s, Art: arts[i] }));
 
 const Process = () => {
+  const { t } = useT();
   const ref = useRef(null);
   const { plays, initial, animate } = usePlays(ref, 0.35);
   return (
@@ -517,9 +496,9 @@ const Process = () => {
           return (
             <li key={title} className="relative flex flex-col">
               <p className={`${hand.className} text-2xl text-primary-main`}>
-                step {i + 1}
+                {t("step")} {i + 1}
               </p>
-              <h3 className="mt-0.5 text-3xl font-bold">{title}</h3>
+              <h3 className="mt-0.5 text-3xl font-bold">{t(title)}</h3>
               <motion.div
                 aria-hidden
                 variants={v(
@@ -559,11 +538,11 @@ const Process = () => {
                 )}
               </motion.div>
               <p className="mt-4 leading-relaxed text-gray-600 dark:text-gray-300">
-                {body}
+                {t(body)}
               </p>
               <p className="mt-4 flex items-start gap-2 text-sm font-semibold text-primary-dark dark:text-primary-light">
                 <Check className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={2.75} />
-                You get: {get}
+                {t("You get:")} {t(get)}
               </p>
             </li>
           );

@@ -49,6 +49,16 @@
       ],
       "port": 3511,
       "autoPort": false
+    },
+    {
+      "name": "portfolio-fr",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": [
+        "/c",
+        "set NEXT_FORCE_WASM=1&& set NEXT_DIST_DIR=.next-fr&& npx next dev -p 3520"
+      ],
+      "port": 3520,
+      "autoPort": false
     }
   ]
 }
