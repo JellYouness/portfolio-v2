@@ -12,6 +12,7 @@ import { alternates, ogImage } from '@/lib/seo';
 import { serviceIn, services, steps } from '@/lib/services';
 import { site } from '@/lib/site';
 import { hasCaseStudy, slug } from '@/lib/slug';
+import { isWebReady } from '@/lib/utils';
 
 // Rendered by app/(en)/services/[slug] and app/fr/services/[slug].
 export type Props = { params: Promise<{ slug: string }> };
@@ -144,6 +145,7 @@ export const ServicePage = async ({ lang, params }: Props & { lang: Lang }) => {
                                         <div className="relative aspect-video overflow-hidden rounded-xl border border-gray-200 bg-gray-100 transition duration-300 group-hover:border-[var(--accent)] dark:border-gray-700 dark:bg-gray-800">
                                             <Image
                                                 src={p.image}
+                                                unoptimized={isWebReady(p.image)}
                                                 alt={`${p.name} ${t('homepage')}`}
                                                 fill
                                                 sizes="(min-width: 1024px) 360px, (min-width: 640px) 46vw, 92vw"

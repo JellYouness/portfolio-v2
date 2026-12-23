@@ -6,6 +6,7 @@ import { hand } from './hand';
 import { StackLine } from './TechLogo';
 import { Company, Credit, Masked } from './Company';
 import { useT } from './LangProvider';
+import { isWebReady } from '@/lib/utils';
 
 const contact = {
     email: 'younessjellouli12@gmail.com',
@@ -132,6 +133,7 @@ const Resume = ({ data, projectList }: { data: ResumeData; projectList: Project[
                             <div className="relative aspect-video overflow-hidden rounded-t-2xl border-b border-gray-200 bg-gray-100 dark:border-gray-700 dark:bg-gray-800">
                                 <Image
                                     src={p.image}
+                                    unoptimized={isWebReady(p.image)}
                                     alt={`${p.name} ${t('screenshot')}`}
                                     fill
                                     sizes="(min-width: 1024px) 360px, (min-width: 640px) 46vw, 92vw"

@@ -7,6 +7,7 @@ import { skillMark } from '@/lib/marks';
 import { deleteProject, deleteSkill, logout, moveProject, moveSkill, saveProject, saveResume, saveSkill } from './actions';
 import { ActionForm, RowAction } from './ui';
 import { field, hint, label } from './styles';
+import { isWebReady } from '@/lib/utils';
 
 export const metadata: Metadata = { title: 'Portfolio admin', robots: { index: false } };
 export const dynamic = 'force-dynamic';
@@ -163,7 +164,7 @@ const ProjectsTab = ({ projects }: { projects: Project[] }) => (
                                 <details className="group min-w-0 flex-1">
                                     <summary className={summary}>
                                         <span className="relative h-10 w-16 shrink-0 overflow-hidden rounded-md bg-gray-100 dark:bg-gray-800">
-                                            {p.image && <Image src={p.image} alt="" fill sizes="64px" className="object-cover object-top" />}
+                                            {p.image && <Image src={p.image} unoptimized={isWebReady(p.image)} alt="" fill sizes="64px" className="object-cover object-top" />}
                                         </span>
                                         <span className="min-w-0 flex-1">
                                             <span className="block truncate font-semibold text-gray-900 dark:text-white">{p.name}</span>
