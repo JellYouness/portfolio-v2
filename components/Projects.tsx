@@ -13,6 +13,7 @@ import ProjectGallery from './ProjectGallery';
 import { hand } from './hand';
 import { useT } from './LangProvider';
 import { usePlays, v, wiggle } from './Services';
+import { isWebReady } from '@/lib/utils';
 
 // shortcut: galleries are static imports keyed by project name; move them to the DB if more projects need one.
 const galleries: Record<string, typeof petTrackerGallery> = { 'PetTracker Pro': petTrackerGallery };
@@ -60,7 +61,7 @@ const FeaturedRow = ({ p, flip }: { p: Featured; flip: boolean }) => {
                         <span className="truncate rounded-full bg-gray-100 px-3 py-0.5 text-xs text-gray-500 dark:bg-gray-800 dark:text-gray-400">{p.label}</span>
                         <ArrowUpRight className="ml-auto h-4 w-4 shrink-0 text-gray-400 transition duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--accent)]" />
                     </div>
-                    <Image src={p.image} alt={`${p.name} ${t('homepage')}`} width={1600} height={1000} sizes="(min-width: 1024px) 680px, 92vw" className="h-auto w-full" />
+                    <Image src={p.image} unoptimized={isWebReady(p.image)} alt={`${p.name} ${t('homepage')}`} width={1600} height={1000} sizes="(min-width: 1024px) 680px, 92vw" className="h-auto w-full" />
                 </div>
                 {/* badge pinned to the screenshot's bottom edge, half on, half off */}
                 <motion.span
@@ -142,6 +143,7 @@ const MoreCard = ({ w, i }: { w: More; i: number }) => {
             <div className="relative aspect-video overflow-hidden bg-gray-100 dark:bg-gray-800">
                 <Image
                     src={w.image}
+                    unoptimized={isWebReady(w.image)}
                     alt={`${w.name} ${t('screenshot')}`}
                     fill
                     sizes="(min-width: 1024px) 380px, (min-width: 640px) 46vw, 92vw"
