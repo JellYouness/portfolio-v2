@@ -3,6 +3,7 @@ import { cookies } from 'next/headers';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { timingSafeEqual, createHash } from 'node:crypto';
+import sharp from 'sharp';
 import { z } from 'zod';
 import { sql } from '@/lib/db';
 import { adminToken, COOKIE } from '@/lib/auth';
@@ -47,8 +48,10 @@ const IMAGE_TYPES = ['image/png', 'image/jpeg', 'image/webp', 'image/avif', 'ima
 const uploadImage = async (file: File) => {
     if (!IMAGE_TYPES.includes(file.type)) throw new Error('Image must be PNG, JPEG, WebP, AVIF or GIF.');
     if (file.size > 4 * 1024 * 1024) throw new Error('Image must be under 4 MB.');
-    const b = Buffer.from(await file.arrayBuffer()).toString('hex');
-    const [row] = await sql`insert into images (mime, data) values (${file.type}, decode(${b}, 'hex')) returning id`;
+    // Pages serve this file as is, so size it for the web here.
+    const webp = await sharp(Buffer.from(await file.arrayBuffer()), { animated: true }).rotate().resize({ width: 1600, withoutEnlargement: true }).webp({ quality: 82 }).toBuffer();
+    const b = webp.toString('hex');
+    const [row] = await sql`insert into images (mime, data) values ('image/webp', decode(${b}, 'hex')) returning id`;
     return `/api/img/${row.id}`;
 };
 

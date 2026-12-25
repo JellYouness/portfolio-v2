@@ -35,7 +35,7 @@ const About = ({ lang }: { lang: Lang }) => {
                     {/* photo with a hand-written note, in the hero's doodle voice */}
                     <div className="relative mx-auto w-60 sm:w-72">
                         <Image
-                            src="/jellyouness.png"
+                            src="/jellyouness.webp"
                             width={288}
                             height={288}
                             className="aspect-square w-full rounded-full border-4 border-gray-900 bg-primary-main object-cover dark:border-white"

@@ -12,7 +12,6 @@ import { localPath, tr, type Lang } from '@/lib/i18n';
 import { alternates } from '@/lib/seo';
 import { site } from '@/lib/site';
 import { slug } from '@/lib/slug';
-import { isWebReady } from '@/lib/utils';
 
 // Rendered by app/(en)/projects/[slug] and app/fr/projects/[slug]. Slugs are the same in both languages.
 export type Props = { params: Promise<{ slug: string }> };
@@ -120,7 +119,7 @@ export const ProjectPage = async ({ lang, params }: Props & { lang: Lang }) => {
                                 <ArrowUpRight className="ml-auto h-4 w-4 shrink-0 text-gray-400 transition duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--accent)]" />
                             )}
                         </div>
-                        <Image src={p.image} unoptimized={isWebReady(p.image)} alt={`${p.name} ${t('homepage')}`} width={1600} height={1000} priority sizes="(min-width: 1152px) 1152px, 92vw" className="h-auto w-full" />
+                        <Image src={p.image} alt={`${p.name} ${t('homepage')}`} width={1600} height={1000} priority sizes="(min-width: 1152px) 1152px, 92vw" className="h-auto w-full" />
                     </a>
                     {p.note && (
                         <span
@@ -184,7 +183,6 @@ export const ProjectPage = async ({ lang, params }: Props & { lang: Lang }) => {
                                         <div className="relative aspect-video overflow-hidden rounded-xl border border-gray-200 bg-gray-100 transition duration-300 group-hover:border-primary-main dark:border-gray-700 dark:bg-gray-800">
                                             <Image
                                                 src={o.image}
-                                                unoptimized={isWebReady(o.image)}
                                                 alt={`${o.name} ${t('homepage')}`}
                                                 fill
                                                 sizes="(min-width: 1024px) 360px, (min-width: 640px) 46vw, 92vw"

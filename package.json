@@ -34,6 +34,7 @@
         "react-dom": "^19.3.1",
         "react-hook-form": "^7.93.0",
         "react-type-animation": "^3.2.0",
+        "sharp": "^0.35.6",
         "simple-icons": "^16.40.0",
         "tailwind-merge": "^2.2.2",
         "tailwindcss-animate": "^1.0.7",
